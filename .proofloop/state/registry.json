@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "tasks": {
+    "release": {
+      "title": "Validate the local Linux distribution",
+      "description": "",
+      "priority": 10,
+      "dependencies": [],
+      "criteria": [
+        "All five Cargo gates pass"
+      ],
+      "skills": [
+        "release-engineering"
+      ],
+      "checks": [],
+      "status": "VERIFIED",
+      "attempts": 1,
+      "evidence": 3,
+      "blocker": null,
+      "created": 1796158306,
+      "updated": 1796164058
+    }
+  },
+  "runs": [
+    {
+      "contract": null,
+      "task": "release",
+      "results": [
+        {
+          "check": {
+            "id": "fmt",
+            "description": "Rust formatting",
+            "argv": [
+              "cargo",
+              "fmt",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 35,
+          "timestamp": 1796158310,
+          "output": "",
+          "status": "PASS",
+          "fingerprint": "fdaca936588959d934406bb584139f7b8dce2abcc9f094f62ebb51f2365a7505"
+        },
+        {
+          "check": {
+            "id": "check",
+            "description": "Check all targets",
+            "argv": [
+              "cargo",
+              "check",
+              "--workspace",
+              "--all-targets"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 1706,
+          "timestamp": 1796158310,
+          "output": "    Checking serde_core v1.0.229\n    Checking typenum v1.20.1\n    Checking utf8parse v0.2.2\n    Checking cfg-if v1.0.5\n    Checking colorchoice v1.0.5\n    Checking anstyle v1.0.14\n    Checking anstyle-query v1.1.5\n    Checking is_terminal_polyfill v1.70.2\n    Checking bitflags v2.13.2\n    Checking strsim v0.11.1\n    Checking libc v0.2.191\n    Checking winnow v1.0.5\n    Checking linux-raw-sys v0.12.1\n    Checking clap_lex v1.1.2\n    Checking zmij v1.0.23\n    Checking same-file v1.0.6\n    Checking memchr v2.8.3\n    Checking toml_writer v1.2.0+spec-1.1.0\n    Checking itoa v1.0.19\n    Checking anstyle-parse v1.0.0\n    Checking fastrand v2.5.0\n    Checking cpufeatures v0.2.17\n    Checking once_cell v1.21.4\n    Checking walkdir v2.5.1\n    Checking anyhow v1.0.105\n    Checking anstream v1.0.0\n    Checking clap_builder v4.6.10\n    Checking rustix v1.1.6\n    Checking toml_parser v1.1.7+spec-1.1.0\n    Checking generic-array v0.14.7\n    Checking getrandom v0.4.3\n    Checking crypto-common v0.1.7\n    Checking block-buffer v0.10.4\n    Checking digest v0.10.7\n    Checking sha2 v0.10.9\n    Checking toml_datetime v1.1.3+spec-1.1.0\n    Checking serde_spanned v1.1.3\n    Checking serde v1.0.229\n    Checking serde_json v1.0.154\n    Checking tempfile v3.27.0\n    Checking clap v4.6.10\n    Checking toml v1.2.3+spec-1.1.0\n    Checking proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.69s\n",
+          "status": "PASS",
+          "fingerprint": "fdaca936588959d934406bb584139f7b8dce2abcc9f094f62ebb51f2365a7505"
+        },
+        {
+          "check": {
+            "id": "clippy",
+            "description": "Fail on compiler lint warnings",
+            "argv": [
+              "cargo",
+              "clippy",
+              "--workspace",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 101",
+          "exit": 101,
+          "duration_ms": 498,
+          "timestamp": 1796158311,
+          "output": "   Compiling proofloop v0.1.0 (/home/raman/openso/ProofLoop)\nerror: enclosing `Ok` and `?` operator are unneeded\n  --> src/storage.rs:62:5\n   |\n62 |     Ok(serde_json::from_str(&read(p)?).with_context(|| format!(\"invalid JSON in {p}\"))?)\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_question_mark\n   = note: `-D clippy::needless-question-mark` implied by `-D warnings`\n   = help: to override `-D warnings` add `#[allow(clippy::needless_question_mark)]`\nhelp: remove the enclosing `Ok` and `?` operator\n   |\n62 -     Ok(serde_json::from_str(&read(p)?).with_context(|| format!(\"invalid JSON in {p}\"))?)\n62 +     serde_json::from_str(&read(p)?).with_context(|| format!(\"invalid JSON in {p}\"))\n   |\n\nerror: could not compile `proofloop` (bin \"proofloop\") due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `proofloop` (bin \"proofloop\" test) due to 1 previous error\n",
+          "status": "FAIL",
+          "fingerprint": "fdaca936588959d934406bb584139f7b8dce2abcc9f094f62ebb51f2365a7505"
+        },
+        {
+          "check": {
+            "id": "test",
+            "description": "Unit, integration and acceptance tests",
+            "argv": [
+              "cargo",
+              "test",
+              "--workspace"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 16384
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 442,
+          "timestamp": 1796158312,
+          "output": "   Compiling proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running unittests src/main.rs (target/debug/build/proofloop/526ee7d947b711fc/out/proofloop-526ee7d947b711fc)\n",
+          "status": "PASS",
+          "fingerprint": "fdaca936588959d934406bb584139f7b8dce2abcc9f094f62ebb51f2365a7505"
+        },
+        {
+          "check": {
+            "id": "release",
+            "description": "Optimized executable",
+            "argv": [
+              "cargo",
+              "build",
+              "--release",
+              "--locked"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 360,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 7757,
+          "timestamp": 1796158312,
+          "output": "   Compiling proc-macro2 v1.0.107\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling version_check v0.9.5\n   Compiling typenum v1.20.1\n   Compiling libc v0.2.191\n   Compiling utf8parse v0.2.2\n   Compiling rustix v1.1.6\n   Compiling colorchoice v1.0.5\n   Compiling zmij v1.0.23\n   Compiling anstyle v1.0.14\n   Compiling getrandom v0.4.3\n   Compiling anstyle-query v1.1.5\n   Compiling is_terminal_polyfill v1.70.2\n   Compiling cfg-if v1.0.5\n   Compiling anstyle-parse v1.0.0\n   Compiling serde v1.0.229\n   Compiling bitflags v2.13.2\n   Compiling strsim v0.11.1\n   Compiling anyhow v1.0.105\n   Compiling serde_json v1.0.154\n   Compiling linux-raw-sys v0.12.1\n   Compiling winnow v1.0.5\n   Compiling clap_lex v1.1.2\n   Compiling anstream v1.0.0\n   Compiling heck v0.5.0\n   Compiling same-file v1.0.6\n   Compiling generic-array v0.14.7\n   Compiling itoa v1.0.19\n   Compiling toml_writer v1.2.0+spec-1.1.0\n   Compiling cpufeatures v0.2.17\n   Compiling once_cell v1.21.4\n   Compiling clap_builder v4.6.10\n   Compiling fastrand v2.5.0\n   Compiling proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n   Compiling memchr v2.8.3\n   Compiling walkdir v2.5.1\n   Compiling toml_parser v1.1.7+spec-1.1.0\n   Compiling syn v3.0.10\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling tempfile v3.27.0\n   Compiling toml_datetime v1.1.3+spec-1.1.0\n   Compiling serde_spanned v1.1.3\n   Compiling toml v1.2.3+spec-1.1.0\n   Compiling clap_derive v4.6.9\n   Compiling serde_derive v1.0.229\n   Compiling clap v4.6.10\n    Finished `release` profile [optimized] target(s) in 7.74s\n",
+          "status": "PASS",
+          "fingerprint": "fdaca936588959d934406bb584139f7b8dce2abcc9f094f62ebb51f2365a7505"
+        }
+      ]
+    },
+    {
+      "contract": null,
+      "task": "release",
+      "results": [
+        {
+          "check": {
+            "id": "fmt",
+            "description": "Rust formatting",
+            "argv": [
+              "cargo",
+              "fmt",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 41,
+          "timestamp": 1796158383,
+          "output": "",
+          "status": "PASS",
+          "fingerprint": "2a4b7f041e136272429fc94eaf1234a51fe566b9f5ec8cb71745d3025c201c1d"
+        },
+        {
+          "check": {
+            "id": "check",
+            "description": "Check all targets",
+            "argv": [
+              "cargo",
+              "check",
+              "--workspace",
+              "--all-targets"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 142,
+          "timestamp": 1796158383,
+          "output": "    Checking proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s\n",
+          "status": "PASS",
+          "fingerprint": "2a4b7f041e136272429fc94eaf1234a51fe566b9f5ec8cb71745d3025c201c1d"
+        },
+        {
+          "check": {
+            "id": "clippy",
+            "description": "Fail on compiler lint warnings",
+            "argv": [
+              "cargo",
+              "clippy",
+              "--workspace",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 412,
+          "timestamp": 1796158383,
+          "output": "    Checking proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s\n",
+          "status": "PASS",
+          "fingerprint": "2a4b7f041e136272429fc94eaf1234a51fe566b9f5ec8cb71745d3025c201c1d"
+        },
+        {
+          "check": {
+            "id": "test",
+            "description": "Unit, integration and acceptance tests",
+            "argv": [
+              "cargo",
+              "test",
+              "--workspace"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 16384
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 101",
+          "exit": 101,
+          "duration_ms": 2262,
+          "timestamp": 1796158384,
+          "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/main.rs (target/debug/build/proofloop/526ee7d947b711fc/out/proofloop-526ee7d947b711fc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 9 tests\ntest conflict_preflight ... ok\n     Running tests/workflows.rs (target/debug/build/proofloop/69bf60521d7717da/out/workflows-69bf60521d7717da)\ntest mixed_detection_is_inert ... ok\ntest router_and_metadata ... ok\ntest traversal_symlink_and_corruption ... ok\ntest adapters_and_safe_uninstall ... ok\ntest trust_limits_and_missing_tools ... ok\ntest registry_and_freshness ... ok\ntest executable_learning_demo ... FAILED\ntest process_group_timeout ... ok\n\nfailures:\n\n---- executable_learning_demo stdout ----\n\nthread 'executable_learning_demo' (3119601) panicked at tests/workflows.rs:246:5:\nProject and evidence: /tmp/proofloop-demo-vh5lwsio\n$ proofloop init --agent codex\nInitialized Python (pyproject.toml) for codex. Review .proofloop/config.toml, then run proofloop doctor and proofloop verify --dry-run.\n$ proofloop detect\n{\n  \"detection\": [\n    \"Python (pyproject.toml)\"\n  ],\n  \"suggestions\": []\n}\n$ proofloop skills suggest regression testing\ntesting: matched regression, testing\n$ proofloop task add input Reject empty input --criterion Empty and whitespace-only values are rejected --check input --skill testing\nproofloop: TOML parse error at line 5, column 3\n  |\n5 | [[checks]]\n  |   ^^^^^^\nduplicate key\n\n Traceback (most recent call last):\n  File \"/home/raman/openso/ProofLoop/scripts/demo.py\", line 34, in <module>\n    run(\"task\", \"add\", \"input\", \"Reject empty input\", \"--criterion\", \"Empty and whitespace-only values are rejected\", \"--check\", \"input\", \"--skill\", \"testing\")\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/raman/openso/ProofLoop/scripts/demo.py\", line 21, in run\n    assert (result.returncode == 0) == success, (args, result)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (('task', 'add', 'input', 'Reject empty input', '--criterion', 'Empty and whitespace-only values are rejected', '--check', 'input', '--skill', 'testing'), CompletedProcess(args=[PosixPath('/home/raman/openso/ProofLoop/target/debug/proofloop'), 'task', 'add', 'input', 'Reject empty input', '--criterion', 'Empty and whitespace-only values are rejected', '--check', 'input', '--skill', 'testing'], returncode=1, stdout='', stderr='proofloop: TOML parse error at line 5, column 3\\n  |\\n5 | [[checks]]\\n  |   ^^^^^^\\nduplicate key\\n\\n'))\n\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    executable_learning_demo\n\ntest result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s\n\nerror: test failed, to rerun pass `--test workflows`\n",
+          "status": "FAIL",
+          "fingerprint": "2a4b7f041e136272429fc94eaf1234a51fe566b9f5ec8cb71745d3025c201c1d"
+        },
+        {
+          "check": {
+            "id": "release",
+            "description": "Optimized executable",
+            "argv": [
+              "cargo",
+              "build",
+              "--release",
+              "--locked"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 360,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 1748,
+          "timestamp": 1796158386,
+          "output": "   Compiling proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `release` profile [optimized] target(s) in 1.73s\n",
+          "status": "PASS",
+          "fingerprint": "2a4b7f041e136272429fc94eaf1234a51fe566b9f5ec8cb71745d3025c201c1d"
+        }
+      ]
+    },
+    {
+      "contract": "9dd82d29ae41a76075be972bb4e4aac3330777dc1bc945071eba8b3b60709791",
+      "task": "release",
+      "results": [
+        {
+          "check": {
+            "id": "fmt",
+            "description": "Rust formatting",
+            "argv": [
+              "cargo",
+              "fmt",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 46,
+          "timestamp": 1796158922,
+          "output": "",
+          "status": "PASS",
+          "fingerprint": "7b4a3305767c1f413a69b790015b1c8c034b21a911e63e84533bd004ccde2493"
+        },
+        {
+          "check": {
+            "id": "check",
+            "description": "Check all targets",
+            "argv": [
+              "cargo",
+              "check",
+              "--workspace",
+              "--all-targets"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 411,
+          "timestamp": 1796158923,
+          "output": "    Checking proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s\n",
+          "status": "PASS",
+          "fingerprint": "7b4a3305767c1f413a69b790015b1c8c034b21a911e63e84533bd004ccde2493"
+        },
+        {
+          "check": {
+            "id": "clippy",
+            "description": "Fail on compiler lint warnings",
+            "argv": [
+              "cargo",
+              "clippy",
+              "--workspace",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 406,
+          "timestamp": 1796158923,
+          "output": "   Compiling proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s\n",
+          "status": "PASS",
+          "fingerprint": "7b4a3305767c1f413a69b790015b1c8c034b21a911e63e84533bd004ccde2493"
+        },
+        {
+          "check": {
+            "id": "test",
+            "description": "Unit, integration and acceptance tests",
+            "argv": [
+              "cargo",
+              "test",
+              "--workspace"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 16384
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 2596,
+          "timestamp": 1796158923,
+          "output": "   Compiling proofloop v0.1.0 (/home/raman/openso/ProofLoop)\n\nrunning 2 tests\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s\n     Running unittests src/main.rs (target/debug/build/proofloop/526ee7d947b711fc/out/proofloop-526ee7d947b711fc)\ntest install::tests::rejects_mismatched_skill_identity ... ok\ntest install::tests::canonical_metadata ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 14 tests\n     Running tests/workflows.rs (target/debug/build/proofloop/69bf60521d7717da/out/workflows-69bf60521d7717da)\ntest conflict_preflight ... ok\ntest toolbox_references_checked ... ok\ntest changed_task_contract_invalidates_proof ... ok\ntest locking_and_interrupted_write ... ok\ntest mixed_detection_is_inert ... ok\ntest router_and_metadata ... ok\ntest later_failure_supersedes_task_pass ... ok\ntest learning_is_scoped_and_requires_failure ... ok\ntest adapters_and_safe_uninstall ... ok\ntest traversal_symlink_and_corruption ... ok\ntest registry_and_freshness ... ok\ntest trust_limits_and_missing_tools ... ok\ntest executable_learning_demo ... ok\ntest process_group_timeout ... ok\n\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.22s\n\n",
+          "status": "PASS",
+          "fingerprint": "7b4a3305767c1f413a69b790015b1c8c034b21a911e63e84533bd004ccde2493"
+        },
+        {
+          "check": {
+            "id": "release",
+            "description": "Optimized executable",
+            "argv": [
+              "cargo",
+              "build",
+              "--release",
+              "--locked"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 360,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 30,
+          "timestamp": 1796158926,
+          "output": "    Finished `release` profile [optimized] target(s) in 0.02s\n",
+          "status": "PASS",
+          "fingerprint": "7b4a3305767c1f413a69b790015b1c8c034b21a911e63e84533bd004ccde2493"
+        }
+      ]
+    },
+    {
+      "contract": "9dd82d29ae41a76075be972bb4e4aac3330777dc1bc945071eba8b3b60709791",
+      "task": "release",
+      "results": [
+        {
+          "check": {
+            "id": "fmt",
+            "description": "Rust formatting",
+            "argv": [
+              "cargo",
+              "fmt",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 46,
+          "timestamp": 1796164055,
+          "output": "",
+          "status": "PASS",
+          "fingerprint": "017e4dafc91e61bc0b3e674d48355a358753b3e234242abe0478d59b6818fd62"
+        },
+        {
+          "check": {
+            "id": "check",
+            "description": "Check all targets",
+            "argv": [
+              "cargo",
+              "check",
+              "--workspace",
+              "--all-targets"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 30,
+          "timestamp": 1796164055,
+          "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s\n",
+          "status": "PASS",
+          "fingerprint": "017e4dafc91e61bc0b3e674d48355a358753b3e234242abe0478d59b6818fd62"
+        },
+        {
+          "check": {
+            "id": "clippy",
+            "description": "Fail on compiler lint warnings",
+            "argv": [
+              "cargo",
+              "clippy",
+              "--workspace",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 71,
+          "timestamp": 1796164055,
+          "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\n",
+          "status": "PASS",
+          "fingerprint": "017e4dafc91e61bc0b3e674d48355a358753b3e234242abe0478d59b6818fd62"
+        },
+        {
+          "check": {
+            "id": "test",
+            "description": "Unit, integration and acceptance tests",
+            "argv": [
+              "cargo",
+              "test",
+              "--workspace"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 120,
+            "capture_bytes": 16384
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 2266,
+          "timestamp": 1796164055,
+          "output": "\nrunning 2 tests\ntest install::tests::rejects_mismatched_skill_identity ... ok\ntest install::tests::canonical_metadata ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 14 tests\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/main.rs (target/debug/build/proofloop/526ee7d947b711fc/out/proofloop-526ee7d947b711fc)\n     Running tests/workflows.rs (target/debug/build/proofloop/69bf60521d7717da/out/workflows-69bf60521d7717da)\ntest conflict_preflight ... ok\ntest toolbox_references_checked ... ok\ntest locking_and_interrupted_write ... ok\ntest mixed_detection_is_inert ... ok\ntest router_and_metadata ... ok\ntest traversal_symlink_and_corruption ... ok\ntest changed_task_contract_invalidates_proof ... ok\ntest learning_is_scoped_and_requires_failure ... ok\ntest later_failure_supersedes_task_pass ... ok\ntest adapters_and_safe_uninstall ... ok\ntest trust_limits_and_missing_tools ... ok\ntest registry_and_freshness ... ok\ntest executable_learning_demo ... ok\ntest process_group_timeout ... ok\n\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s\n\n",
+          "status": "PASS",
+          "fingerprint": "017e4dafc91e61bc0b3e674d48355a358753b3e234242abe0478d59b6818fd62"
+        },
+        {
+          "check": {
+            "id": "release",
+            "description": "Optimized executable",
+            "argv": [
+              "cargo",
+              "build",
+              "--release",
+              "--locked"
+            ],
+            "file": null,
+            "cwd": ".",
+            "required": true,
+            "timeout_secs": 360,
+            "capture_bytes": 8192
+          },
+          "task": "release",
+          "expected": "exit code 0",
+          "actual": "exit status: 0",
+          "exit": 0,
+          "duration_ms": 30,
+          "timestamp": 1796164058,
+          "output": "    Finished `release` profile [optimized] target(s) in 0.02s\n",
+          "status": "PASS",
+          "fingerprint": "017e4dafc91e61bc0b3e674d48355a358753b3e234242abe0478d59b6818fd62"
+        }
+      ]
+    }
+  ],
+  "lessons": {
+    "toml-append": {
+      "failure": "First check could not be appended after Python initialization",
+      "reproduction": "Run executable_learning_demo against the initial serializer",
+      "cause": "Empty checks array and appended array-of-tables redefined the same TOML key",
+      "skill": "testing",
+      "procedure": "Tested initialization and config parsing separately",
+      "improvement": "Exercise the first documented customization against the exact file emitted by init.",
+      "run": 1,
+      "check": "test",
+      "regression": "tests/workflows.rs",
+      "status": "APPLIED",
+      "diff": "+ Exercise the first documented customization against the exact file emitted by init.",
+      "changelog": "1796158404 approved and applied toml-append"
+    }
+  }
+}

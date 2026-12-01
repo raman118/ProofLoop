@@ -1,0 +1,1 @@
+{"version":1,"purpose":"Bootstrap milestone ordering. Live task state is in state/registry.json.","milestones":[{"priority":1,"title":"Initialize and inspect"},{"priority":2,"title":"Enforce real proof and freshness"},{"priority":3,"title":"Persist reviewed learning"},{"priority":4,"title":"Exercise local Linux release"}]}

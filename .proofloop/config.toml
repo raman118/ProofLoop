@@ -1,0 +1,42 @@
+version = 1
+agents = ["codex"]
+
+[[checks]]
+id = "fmt"
+description = "Rust formatting"
+argv = ["cargo","fmt","--all","--","--check"]
+capture_bytes = 8192
+
+[[checks]]
+id = "check"
+description = "Check all targets"
+argv = ["cargo","check","--workspace","--all-targets"]
+capture_bytes = 8192
+
+[[checks]]
+id = "clippy"
+description = "Fail on compiler lint warnings"
+argv = ["cargo","clippy","--workspace","--all-targets","--","-D","warnings"]
+capture_bytes = 8192
+
+[[checks]]
+id = "test"
+description = "Unit, integration and acceptance tests"
+argv = ["cargo","test","--workspace"]
+capture_bytes = 16384
+
+[[checks]]
+id = "release"
+description = "Optimized executable"
+argv = ["cargo","build","--release","--locked"]
+timeout_secs = 360
+capture_bytes = 8192
+
+[[toolbox]]
+id = "workflows"
+description = "Black-box CLI acceptance scenarios"
+path = "tests/workflows.rs"
+inputs = "Temporary project fixtures"
+outputs = "Cargo test summary and captured assertions"
+usage = "cargo test --test workflows"
+check = "test"

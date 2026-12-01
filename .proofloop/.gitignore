@@ -1,0 +1,4 @@
+results/*
+!results/RELEASE.md
+!results/audit.json
+!results/discovery.json

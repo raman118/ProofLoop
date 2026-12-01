@@ -1,0 +1,76 @@
+{
+  "codex_0.172.0": [
+    {
+      "name": "code-review",
+      "enabled": true
+    },
+    {
+      "name": "continuous-improvement",
+      "enabled": true
+    },
+    {
+      "name": "debugging",
+      "enabled": true
+    },
+    {
+      "name": "documentation",
+      "enabled": true
+    },
+    {
+      "name": "engineering-discipline",
+      "enabled": true
+    },
+    {
+      "name": "implementation",
+      "enabled": true
+    },
+    {
+      "name": "performance-engineering",
+      "enabled": true
+    },
+    {
+      "name": "proofloop-workflow",
+      "enabled": true
+    },
+    {
+      "name": "release-engineering",
+      "enabled": true
+    },
+    {
+      "name": "repository-audit",
+      "enabled": true
+    },
+    {
+      "name": "security-review",
+      "enabled": true
+    },
+    {
+      "name": "task-planning",
+      "enabled": true
+    },
+    {
+      "name": "testing",
+      "enabled": true
+    },
+    {
+      "name": "verification",
+      "enabled": true
+    }
+  ],
+  "copilot_1.0.118": [
+    "code-review",
+    "continuous-improvement",
+    "debugging",
+    "documentation",
+    "engineering-discipline",
+    "implementation",
+    "performance-engineering",
+    "proofloop-workflow",
+    "release-engineering",
+    "repository-audit",
+    "security-review",
+    "task-planning",
+    "testing",
+    "verification"
+  ]
+}
